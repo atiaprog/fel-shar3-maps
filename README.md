@@ -2,7 +2,11 @@
 
 Map tiles for the browser driving game «في الشارع» (Fel Shar3). The game loads them around the player as they drive.
 
-`gcairo/` holds Greater Cairo at real size: side streets and building outlines in 2 km tiles, named `<tx>_<ty>.js`.
+`gcairo/` holds the real-size Egypt map: Greater Cairo plus the intercity highways to Alexandria, Ismailia, Port Said, Suez, Ain Sokhna, Fayoum and across Sinai to Al-Arish, Rafah, Sharm El Sheikh, Dahab, Nuweiba and Taba.
+- `gcairo/map.js` is the map itself: every main road, land use and place, plus the list of tiles. The web build of the game loads it from here.
+- Side streets and building outlines of Greater Cairo come in 2 km tiles, named `<tx>_<ty>.js`.
+- The street point ids in the tiles continue the point numbering of `map.js`, so a set of tiles works only with the `map.js` of the same release.
+- Releases are published as tags: `<version>-s0` to `-s3` hold the tiles (a tile is in shard (tx + 2 ty) mod 4), and `<version>-map` holds `map.js`. Each release is split so that every part stays under jsDelivr's 50 MB per-version limit.
 - Building outlines come from OpenStreetMap. Where OpenStreetMap has none, they come from Google Open Buildings v3: footprints with confidence ≥ 0.70, with touching ones merged into city blocks.
 - Each file is a script that calls `FS_TILE({ map, tx, ty, names, pts, ways, blds })`.
 - Coordinates are in game world units (1.8 per metre), projected from latitude/longitude around the map origin (30.06 N, 31.30 E).
